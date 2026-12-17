@@ -9,3 +9,4 @@ public import SmallGraphsPowerCycles.Lemmas.Internal
 public import SmallGraphsPowerCycles.Lemmas.Spectra
 public import SmallGraphsPowerCycles.Lemmas.Witnesses
 public import SmallGraphsPowerCycles.Lemmas.LargeBase
+public import SmallGraphsPowerCycles.Lemmas.Wiring
