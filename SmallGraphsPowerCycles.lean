@@ -6,3 +6,6 @@ public import SmallGraphsPowerCycles.Lemmas.Original
 public import SmallGraphsPowerCycles.Lemmas.External
 public import SmallGraphsPowerCycles.Lemmas.Regular
 public import SmallGraphsPowerCycles.Lemmas.Internal
+public import SmallGraphsPowerCycles.Lemmas.Spectra
+public import SmallGraphsPowerCycles.Lemmas.Witnesses
+public import SmallGraphsPowerCycles.Lemmas.LargeBase
