@@ -7,10 +7,6 @@ public section
 namespace SmallGraphsPowerCycles
 open SimpleGraph
 
-/-- The three incident edges at a base vertex use the three distinct terminals. -/
-@[expose] def Wiring {V : Type} (B : SimpleGraph V) (P : V → V → Fin 15) : Prop :=
-  ∀ x, Set.BijOn (P x) (B.neighborSet x) ({14,7,0} : Set (Fin 15))
-
 open scoped Classical in
 /-- At each vertex of a cubic base, choose a bijection onto the terminals. -/
 theorem existsWiring {V : Type} [Fintype V] (B : SimpleGraph V)

@@ -3,7 +3,17 @@
   "solution_module": "Solution",
   "theorem_names": [
     "SmallGraphsPowerCycles.original",
-    "SmallGraphsPowerCycles.repaired"
+    "SmallGraphsPowerCycles.repaired",
+    "SmallGraphsPowerCycles.belowTen",
+    "SmallGraphsPowerCycles.smallOrders",
+    "SmallGraphsPowerCycles.example24",
+    "SmallGraphsPowerCycles.example78",
+    "SmallGraphsPowerCycles.spectra",
+    "SmallGraphsPowerCycles.cycleWindow",
+    "SmallGraphsPowerCycles.interval",
+    "SmallGraphsPowerCycles.upperBound",
+    "SmallGraphsPowerCycles.boundSix",
+    "SmallGraphsPowerCycles.obstruction"
   ],
   "definition_names": [],
   "permitted_axioms": [

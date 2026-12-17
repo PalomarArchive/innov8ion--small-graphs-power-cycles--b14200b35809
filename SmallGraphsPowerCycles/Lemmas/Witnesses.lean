@@ -1,6 +1,6 @@
 module
 
-public import SmallGraphsPowerCycles.Basic
+public import SmallGraphsPowerCycles.Defs
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 public section

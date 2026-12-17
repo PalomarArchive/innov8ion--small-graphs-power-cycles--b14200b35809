@@ -7,7 +7,12 @@ project:
     with u facing the chord, v the successor and w the predecessor contains a
     32-cycle. Garcia’s repaired assignment gives a cubic graph on
     450 vertices with no simple cycles of lengths 4, 8, 16 or 32, preserving
-    the bound f(5) ≤ 450.
+    the bound f(5) ≤ 450. We also prove the cycle-length window lemma,
+    compute both gadget spectra and give cubic witnesses for f(3) ≤ 24,
+    f(4) ≤ 78 and f(6) ≤ 30,720. We prove the general construction from
+    a cubic base of sufficient girth and a counting obstruction for 64-cycles.
+    For nonempty graphs of minimum degree at least three, we prove the
+    4- or 8-cycle conclusion through order 10 of the paper’s 23.
   authors: ["David I. Goldstick"]
   responsible_maintainers: ["David I. Goldstick"]
   license: "Apache-2.0"
@@ -21,14 +26,22 @@ sources:
     id: "arXiv:2609.04686v1"
     location: "https://arxiv.org/abs/2609.04686v1"
     relationship: "formalizes"
-    note: "Section 4 with the gadget of Section 3 and the assignment of Appendix A."
+    note: "Sections 3–5, Appendix A’s assignment, and part of Section 2."
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
   - title: "Three graphs and the Erdős–Gyárfás conjecture"
+    type: "paper"
     authors: ["Geoffrey Exoo"]
     id: "arXiv:1403.5636"
     relationship: "background"
     note: "We use Exoo’s labelling as given in Section 4 of Garcia’s paper."
+  - title: "New small regular graphs of given girth: the cage problem and beyond"
+    type: "paper"
+    authors: ["Geoffrey Exoo", "Jan Goedgebeur", "Jorik Jooken", "Louis Stubbe", "Tibo Van den Eede"]
+    id: "arXiv:2511.07247v3"
+    location: "https://arxiv.org/abs/2511.07247v3"
+    relationship: "background"
+    note: "The 2,048-vertex cubic graph used for the bound on f(6) comes from this work. Lean checks its cubicity and the lower bound of 17 on its girth."
 related_formalizations:
   - id: "https://github.com/hipotures/heg"
     relationship: "independent"
@@ -41,13 +54,14 @@ related_formalizations:
     note: "Six78 concerns different 78-vertex graphs."
 status:
   scope: >-
-    The compared results are Proposition 4.1 and Theorem 4.2. We specify the alternating base cycle,
-    a 32-cycle existence claim for the original expansion, and all four exclusions
-    and cubicity for the repaired graph. A supporting lemma proves the four
-    exclusions inside H15 without establishing its full Section 3 spectrum.
-    No claim about arbitrary Hamiltonian
-    drawings, optimality, the 24-vertex result, the general window calculus,
-    the larger bounds or the full Erdős–Gyárfás conjecture.
+    The twelve statements cover the Table 1 four-cycle claim, Theorem 2.1
+    through order 10, 24- and 78-vertex witnesses, the cycle-length equivalence
+    in Lemma 3.2, both gadget spectra, the H15 interval, Proposition 4.1,
+    Theorem 4.2, the construction behind Theorem 5.1, a 30,720-vertex example
+    and the counting obstruction of Lemma 5.2 in finite-family form.
+    We leave open orders 11–23 of the lower bound, arbitrary Hamiltonian
+    drawings, optimality, gadget classification and the full conjecture.
+    The separate Python census of Section 6 is outside the Lean proofs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -61,23 +75,39 @@ automation:
         wall_time: "not tracked"
         spend_usd: "subscription-based"
         hardware: "local Mac and hosted inference"
-      prompting_notes: "Formalize the two Section 4 results under the Palomar template protocol."
+      prompting_notes: "Verify the Section 4 correction, then extend the proof to small orders, gadget calculus and bounds."
   spend_usd: "subscription-based"
   notes: "The maintainer selected the scope. AI assisted with implementation and checks."
 fidelity:
   divergences: >-
-    The bound f(5) ≤ 450 is stated by exhibiting the graph on Fin 30 × Fin 15.
+    The bound f(5) ≤ 450 is stated by exhibiting the graph on the product of Fin 30 and Fin 15.
     We do not define f separately. The Tutte–Coxeter graph uses Garcia’s edge
     list without a comparison to other presentations.
     For the two unassigned ports we use successor, predecessor, chord order,
     skipping the selected edge. Swapping the two H₇ copies exchanges v and w
     as noted in Appendix A. We do not formalize this isomorphism. Undirected edges may be listed in reverse.
     The exclusion argument uses distance certificates on removing a link
-    instead of proving the general window lemma. No SAT results are assumed.
+    for the repaired graph. Lemma 3.2 is proved separately as an equivalence
+    of attainable lengths, without a map taking an individual cycle to its
+    projection in the statement. Copies share a vertex type (unused labels
+    can be isolated), with arbitrary internal graphs and attachment functions.
+    The H15 interval counts the cut edge separately and writes its minimum
+    without subtraction. A tour records the two neighbours at each visit.
+    For Lemma 5.2 a finite set of such tours replaces the collection of all
+    cycles and any lower bounds on incident edge counts replace their minimum.
+    One may choose one tour per cycle. This choice is not formalized.
+    Theorem 5.1 uses any supplied nonempty finite cubic base meeting the girth
+    threshold, with no definition of a smallest known graph. The example for
+    k = 6 uses a 2048-vertex base from Exoo et al. (arXiv:2511.07247)
+    in place of 2176. We make no priority claim.
+    Small orders use Fin n with n positive. Lean verifies new refutations,
+    without assuming a SAT result or replaying Garcia’s archive. The 24- and
+    78-vertex statements are existence claims without identifying the witnesses
+    with published graphs.
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "GPT-6.3 Astra drafted the statements. In separate fresh audits, GPT-6.2 Astra passed the statements and flagged the description, and Claude Opus 5.5 passed both statements and record. We separated the two cycle claims in the description. A fresh Claude Opus 5.5 audit passed the revised Stage 2 record. Claude Opus 5.5 passed the final Stage 4 record in a separate fresh review after proof completion. These are automated audits."
+  notes: "GPT-6.3 Astra drafted the extension. The previous audits by GPT-6.2 Astra and Claude Opus 5.5 concerned the original two statements. In a fresh Stage 2 audit by a different model family, Claude Opus 5.5 passed all twelve statements and failed the record because five standalone notes omitted hypotheses. We revised those notes without changing the statements."
 alignment:
   namespace: "SmallGraphsPowerCycles"
   inventory: "all-results"
@@ -86,77 +116,87 @@ alignment:
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "The global equivalence is outside Section 4."
-    - source: "arXiv:2609.04686v1, Theorem 2.1 (also introduction and Table 1), orders through 23"
-      lean: "none"
-      module: "none"
-      status: "not formalized"
-      note: "No formal replay of the SAT ladder."
-    - source: "arXiv:2609.04686v1, Corollary 2.2, lower bound 24 and sharpness for avoiding 4 and 8"
-      lean: "none"
-      module: "none"
-      status: "not formalized"
-      note: "The 24-vertex extremal problem is outside scope."
-    - source: "arXiv:2609.04686v1, Section 2.1, Table 1 caption and Remark 2.3, C4-free order, soundness of lexicographic symmetry breaking and reductions"
-      lean: "none"
-      module: "none"
-      status: "not formalized"
-      note: "No general minimum degree lower bounds or search reductions."
-    - source: "arXiv:2609.04686v1, Lemma 3.2, window lemma"
-      lean: "none"
-      module: "none"
-      status: "not formalized"
-      note: "Only the specific Section 4 graphs are addressed."
-    - source: "arXiv:2609.04686v1, Section 3, internal cycle lengths of H15"
-      lean: "SmallGraphsPowerCycles.gadget_safe"
-      module: "SmallGraphsPowerCycles.Lemmas.Internal"
+      note: "We do not define f or state this equivalence in Lean."
+    - source: "arXiv:2609.04686v1, Theorem 2.1 (also abstract, introduction and Table 1), orders through 23"
+      lean: "SmallGraphsPowerCycles.smallOrders"
+      module: "Solution"
       status: "partial"
-      note: "The private supporting lemma excludes lengths 4, 8, 16 and 32 in H15. It does not exhibit the remaining lengths and is outside the two compared theorems."
-    - source: "arXiv:2609.04686v1, Section 3, H7 internal cycles, H7 and H15 terminal paths and length intervals"
+      note: "Every nonempty simple graph of minimum degree at least three on at most 10 vertices contains a 4- or 8-cycle. Orders 11–23 remain open here."
+    - source: "arXiv:2609.04686v1, Corollary 2.2, lower bound 24 and sharpness for avoiding 4 and 8"
+      lean: "SmallGraphsPowerCycles.example24, SmallGraphsPowerCycles.smallOrders"
+      module: "Solution"
+      status: "partial"
+      note: "We exhibit a cubic graph on 24 vertices with no 4- or 8-cycle. Every simple graph on 1 to 10 vertices with minimum degree at least three has a 4- or 8-cycle. The lower bound of 24 remains unproved here."
+    - source: "arXiv:2609.04686v1, Section 2.1, Table 1 caption, four-cycle bound"
+      lean: "SmallGraphsPowerCycles.belowTen"
+      module: "Solution"
+      status: "proved"
+      note: "Every nonempty simple graph of minimum degree at least three on fewer than ten vertices has a 4-cycle."
+    - source: "arXiv:2609.04686v1, Section 2.1 and Remark 2.3, lexicographic symmetry breaking and search reductions"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "We omit the H7 spectrum, the terminal path sets and the interval formulas."
+      note: "The small-order proofs use different labelling constraints."
+    - source: "arXiv:2609.04686v1, Lemma 3.2, window lemma"
+      lean: "SmallGraphsPowerCycles.cycleWindow"
+      module: "Solution"
+      status: "adapted"
+      note: "For a cubic base, arbitrary internal graphs on a common label type and any attachment map, the expansion has a cycle of length n exactly when one copy has such a cycle or a simple base cycle has length n after adding the lengths of chosen simple paths between its attachments at each visit. The statement does not identify the projection of a particular cycle."
+    - source: "arXiv:2609.04686v1, Section 3, H7 and H15 cycle spectra, avoidance of powers of two and terminal path lengths"
+      lean: "SmallGraphsPowerCycles.spectra"
+      module: "Solution"
+      status: "proved"
+      note: "We determine all simple cycle lengths in H7 and H15 and all simple path lengths between each pair of terminals. Neither cycle spectrum contains a power of two."
+    - source: "arXiv:2609.04686v1, Section 3, H15 interval formula"
+      lean: "SmallGraphsPowerCycles.interval"
+      module: "Solution"
+      status: "proved"
+      note: "Replace each vertex of a cubic base by H15, assigning the three incident edges bijectively to u, v and w. For a fixed base cycle of length ℓ with a visits through u, counting one link per edge and one simple internal path per visit gives exactly the integers from 6ℓ − 2a through 15ℓ."
     - source: "arXiv:2609.04686v1, Proposition 4.1 (also abstract and introduction)"
       lean: "SmallGraphsPowerCycles.original"
       module: "Solution"
       status: "proved"
-      note: "The Tutte–Coxeter cycle 0–17–18–5–6–23–22–1–0 alternates chords and outer edges. Exoo’s expansion with u facing the chord, v the successor and w the predecessor contains a 32-cycle."
+      note: "In Exoo’s labelling as given by Garcia, the Tutte–Coxeter cycle 0–17–18–5–6–23–22–1–0 alternates chords and outer edges. Exoo’s expansion with u facing the chord, v the successor and w the predecessor contains a 32-cycle."
     - source: "arXiv:2609.04686v1, Theorem 4.2 (also abstract, introduction and Appendix A construction)"
       lean: "SmallGraphsPowerCycles.repaired"
       module: "Solution"
       status: "proved"
-      note: "With u facing the Appendix A choice and v then w assigned to the remaining neighbours in successor, predecessor, chord order, the expansion is cubic on 450 vertices without 4-, 8-, 16- or 32-cycles, witnessing f(5) ≤ 450."
-    - source: "arXiv:2609.04686v1, Remark 4.3, G78, G420, literal orientation and count of valid orientations"
+      note: "With u facing the Appendix A choice and v then w assigned to the remaining neighbours in successor, predecessor, chord order, the H15 expansion of the Tutte–Coxeter graph is cubic on 450 vertices without 4-, 8-, 16- or 32-cycles, witnessing f(5) ≤ 450."
+    - source: "arXiv:2609.04686v1, Remark 4.3, G78"
+      lean: "SmallGraphsPowerCycles.example78"
+      module: "Solution"
+      status: "partial"
+      note: "There exists a cubic graph on 78 vertices with no cycle of length 4, 8 or 16. We do not prove its identification with Exoo’s drawing."
+    - source: "arXiv:2609.04686v1, Remark 4.3, G420, literal orientation and count of valid orientations, and proof of Proposition 4.1, all 144 Hamiltonian cycles"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "Other reconstructions, the orientation count and the claim about all 144 Hamiltonian cycles in the proof of Proposition 4.1 are outside scope."
+      note: "The 420-vertex example, orientation claims and the claim about all 144 Hamiltonian cycles in the proof of Proposition 4.1 are outside the formal proof."
     - source: "arXiv:2609.04686v1, Theorem 5.1 (also abstract and introduction), general bound and f(6)"
-      lean: "none"
-      module: "none"
-      status: "not formalized"
-      note: "No asymptotic family or 32,640-vertex construction."
+      lean: "SmallGraphsPowerCycles.upperBound, SmallGraphsPowerCycles.boundSix"
+      module: "Solution"
+      status: "adapted"
+      note: "For k ≥ 4, any nonempty finite cubic base of girth greater than 2^(k−2) admits a bijective H15 wiring. Every such wiring gives a cubic graph on 15 times as many vertices with no power-of-two cycle of length at most 2^k. Using the 2,048-vertex base of Exoo et al. gives f(6) ≤ 30,720, strengthening Garcia’s 32,640 bound."
     - source: "arXiv:2609.04686v1, Lemma 5.2, counting obstruction"
-      lean: "none"
-      module: "none"
-      status: "not formalized"
-      note: "The 64-cycle obstruction is outside scope."
+      lean: "SmallGraphsPowerCycles.obstruction"
+      module: "Solution"
+      status: "adapted"
+      note: "Let B be a finite cubic graph and C a finite set of tours of ℓ-cycles in B, with 13 ≤ ℓ ≤ 16. For each vertex v, let c(v) be a natural number bounded above by the number of tours in C using each edge at v. If (3ℓ − 33)·|C| < Σ_v c(v), every H15 expansion of B with a bijective assignment of the three ports at each vertex has a 64-cycle. We do not formalize the choice of one tour per cycle to recover the paper’s counts."
     - source: "arXiv:2609.04686v1, Abstract and introduction, exclusion of bases of girth at most 13"
       lean: "none"
       module: "none"
       status: "not formalized"
       note: "No general girth obstruction is claimed."
-    - source: "arXiv:2609.04686v1, Section 5, exponent comparison, thresholds for 64, cage counts, AGL examples, edge counts and orientation tests"
+    - source: "arXiv:2609.04686v1, Section 5, exponent comparison, explicit numerical thresholds for 64, cage counts, AGL examples, edge counts and orientation tests"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "These consequences and searches are outside scope."
+      note: "We omit the separate numerical specializations and the example searches."
     - source: "arXiv:2609.04686v1, Proposition 6.1 (also abstract and introduction), optimal order 78 and uniqueness of base"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "No optimality search."
+      note: "The separate Python census in tools/census checks the restricted optimum and the base attaining it. The Lean existence statement alone does not certify library membership or minimality."
     - source: "arXiv:2609.04686v1, Proposition 6.2, vertex and edge gadget censuses"
       lean: "none"
       module: "none"
@@ -168,10 +208,10 @@ alignment:
       status: "not formalized"
       note: "Other gadgets and the conditional construction are outside scope."
     - source: "arXiv:2609.04686v1, Proposition 7.1, short even cycles through order 19"
-      lean: "none"
-      module: "none"
-      status: "not formalized"
-      note: "No SAT replay."
+      lean: "SmallGraphsPowerCycles.belowTen"
+      module: "Solution"
+      status: "partial"
+      note: "Every simple graph on 1 to 9 vertices with minimum degree at least three has a 4-cycle. For orders 10–19 we do not formalize the conclusion that one of the lengths 4, 6, 10 or 12 must occur."
     - source: "arXiv:2609.04686v1, Section 7, lower bound 20 for the proposed base"
       lean: "none"
       module: "none"

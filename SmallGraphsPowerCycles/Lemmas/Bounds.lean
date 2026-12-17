@@ -30,16 +30,6 @@ private theorem visitInterval {x a b : V} (hP : Wiring B P)
   rcases h₁ with e|e|e <;> rcases h₂ with f|f|f <;>
     simp [e, f, huv, huw, hvw, hvu, hwu, hwv] at hne ⊢
 
-/-- List the incoming neighbour, centre and outgoing neighbour at each visit.
-The two arguments after q supply the neighbours outside the open walk. -/
-@[expose] def turns {x y : V} (q : B.Walk x y) (a b : V) : List (V × V × V) :=
-  match q with
-  | @nil _ _ u => [(a,u,b)]
-  | @cons _ _ u v _ _ q' => (a,u,v) :: turns q' u b
-
-@[expose] def uCount (P : V → V → Fin 15) (ts : List (V × V × V)) : ℕ :=
-  (ts.map fun t => if P t.2.1 t.1 = 14 ∨ P t.2.1 t.2.2 = 14 then 1 else 0).sum
-
 private theorem uCountLe {x y : V} (q : B.Walk x y) (a b : V) :
     uCount P (turns q a b) ≤ q.length + 1 := by
   induction q generalizing a with
@@ -49,7 +39,7 @@ private theorem uCountLe {x y : V} (q : B.Walk x y) (a b : V) :
     simp only [turns, length_cons, uCount, List.map_cons, List.sum_cons] at *
     split <;> omega
 
-private theorem pathInterval (hP : Wiring B P) {x y : V} (q : B.Walk x y)
+theorem pathInterval (hP : Wiring B P) {x y : V} (q : B.Walk x y)
     (hq : q.IsPath) {a b : V} (ha : B.Adj x a) (hb : B.Adj y b)
     (hl : s(x,a) ∉ q.edges) (hr : s(y,b) ∉ q.edges)
     (hne : x = y → a ≠ b) (n : ℕ) :
@@ -98,13 +88,6 @@ private theorem pathInterval (hP : Wiring B P) {x y : V} (q : B.Walk x y)
       refine ⟨r,hp,n-s-1,(ih _).mpr ?_,?_⟩ <;>
         unfold s d at * <;> split_ifs at * <;> omega
 
-
-/-- An oriented tour records the two neighbours on each visit of a simple
-base cycle. The same cycle may have different choices of starting point. -/
-@[expose] def Tour (B : SimpleGraph V) (l : ℕ) (ts : List (V × V × V)) : Prop :=
-  ∃ (x y : V) (h : B.Adj y x) (q : B.Walk x y), (q.cons h).IsCycle ∧
-    q.length + 1 = l ∧ ts = turns q y x
-
 theorem exactWindow (hP : Wiring B P) (n : ℕ) :
     window B (fun _ => fifteen) P n ↔
       ∃ l ts, Tour B l ts ∧ 4*l ≤ n ∧ 6*l ≤ n + 2*uCount P ts ∧ n ≤ 15*l := by
@@ -117,11 +100,6 @@ theorem exactWindow (hP : Wiring B P) (n : ℕ) :
     exact ⟨_,_,⟨x,y,e,q,hc,rfl,rfl⟩, (h e q hc m).mp hm⟩
   · rintro ⟨_,_,⟨x,y,e,q,hc,rfl,rfl⟩,h1,h2,h3⟩
     refine ⟨x,y,e,q,hc,n-1,(h e q hc _).mpr ?_,?_⟩ <;> omega
-
-/-- An explicit cubic graph with no power-of-two cycles through index k.
-The vertex type fixes its order. -/
-@[expose] def Avoids {U : Type} [Fintype U] (G : SimpleGraph U) (k : ℕ) : Prop :=
-  G.IsRegularOfDegree 3 ∧ ∀ m : ℕ, m ≤ k → ¬ hasCycle G (2^m)
 
 private theorem insideSafe (m : ℕ) : ¬ hasCycle fifteen (2^m) := by
   rw [(gadgetSpectra _).2.1]
@@ -157,11 +135,6 @@ theorem order30720 :
   obtain ⟨P,hP⟩ := existsWiring B hB
   exact ⟨by simp, _, expansionBound hB hP (by decide : 4 ≤ 6) hg⟩
 
-
-/-- Incidences of the edge v–w on a tour, counted at its v end. -/
-@[expose] noncomputable def incidences (v w : V) (ts : List (V × V × V)) : ℕ :=
-  (ts.map fun t => if t.2.1 = v ∧ (t.1 = w ∨ t.2.2 = w) then 1 else 0).sum
-
 private theorem uCount_eq [Fintype V] (hP : Wiring B P) (pick : V → V)
     (hp : ∀ x, B.Adj x (pick x)) (hu : ∀ x, P x (pick x) = 14)
     {x y : V} (q : B.Walk x y) (a b : V) (ha : B.Adj x a) (hb : B.Adj y b) :
@@ -187,7 +160,6 @@ private theorem uCount_eq [Fintype V] (hP : Wiring B P) (pick : V → V)
   | @cons x y z he q ih =>
     rw [turns]
     exact step a x y ha he _ (ih x he.symm hb)
-
 
 /-- Counting obstruction, in the stronger form allowing any finite family of
 tours and any valid lower bound on the minimum edge count at each vertex. -/

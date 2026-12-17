@@ -1,6 +1,6 @@
 module
 
-public import SmallGraphsPowerCycles.Basic
+public import SmallGraphsPowerCycles.Defs
 public import Mathlib.Combinatorics.SimpleGraph.Girth
 public import Mathlib.Combinatorics.SimpleGraph.Trails
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
@@ -11,34 +11,6 @@ open SimpleGraph SimpleGraph.Walk
 
 variable {V W : Type} (B : SimpleGraph V) (H : V → SimpleGraph W) (portAt : V → V → W)
 
-/-- One edge per base edge, joining the specified vertices of the two copies.
-Different gadgets may use the same label type by leaving unused labels isolated. -/
-@[expose] def replaceGraph : SimpleGraph (V × W) where
-  Adj x y := (x.1 = y.1 ∧ (H x.1).Adj x.2 y.2) ∨
-    (B.Adj x.1 y.1 ∧ x.2 = portAt x.1 y.1 ∧ y.2 = portAt y.1 x.1)
-  symm := by
-    constructor
-    rintro ⟨x,a⟩ ⟨y,b⟩ h
-    change (x = y ∧ (H x).Adj a b) ∨ _ at h
-    rcases h with ⟨rfl,h⟩ | ⟨h,h1,h2⟩
-    · exact .inl ⟨rfl,h.symm⟩
-    · exact .inr ⟨h.symm,h2,h1⟩
-  loopless := by
-    constructor
-    rintro x (⟨_,h⟩ | ⟨h,_⟩) <;> exact h.ne rfl
-
-variable {B}
-
-/-- For a base walk, choose one simple internal path at each visited vertex,
-including both ends. Add one per base edge and the chosen path lengths. -/
-@[expose] def pathSum {x y : V} (q : B.Walk x y) (a b : W) (n : ℕ) : Prop :=
-  match q with
-  | @nil _ _ u => ∃ r : (H u).Walk a b, r.IsPath ∧ n = r.length
-  | @cons _ _ u v _ _ q' =>
-    ∃ r : (H u).Walk a (portAt u v), r.IsPath ∧
-      ∃ m, pathSum q' (portAt v u) b m ∧ n = r.length + 1 + m
-
-variable (B)
 private abbrev embedCopy (x : V) : H x →g replaceGraph B H portAt :=
   ⟨fun i => (x,i), fun h => Or.inl ⟨rfl,h⟩⟩
 
@@ -148,12 +120,6 @@ private theorem liftPath {x y : V} (q : B.Walk x y) (hq : q.IsPath)
         exact .inl rfl
       · exact .inr (hs _ hu)
 
-/-- A base cycle is cut at its first edge y–x. The remaining simple path
-visits every copy once, from the incoming port at x to the outgoing port at y. -/
-@[expose] def window (n : ℕ) : Prop :=
-  ∃ (x y : V) (h : B.Adj y x) (q : B.Walk x y), (q.cons h).IsCycle ∧
-    ∃ m, pathSum H portAt q (portAt x y) (portAt y x) m ∧ n = m + 1
-
 private theorem projectCut [B.LocallyFinite] (hB : B.IsRegularOfDegree 3)
     {x y : V} (h : B.Adj y x)
     (p : (replaceGraph B H portAt).Walk (x,portAt x y) (y,portAt y x))
@@ -209,7 +175,6 @@ private theorem const_on_walk {V A : Type} {G : SimpleGraph V} {u v : V}
     rcases hy with rfl | hy
     · rfl
     · exact (ih (fun x z h => he x z (by simp [h])) y hy).trans (he a b (by simp)).symm
-
 
 /-- The window lemma. Every simple cycle either stays inside a copy or
 is obtained by choosing a base cycle and a simple path at every visit.

@@ -90,6 +90,7 @@ def witness(g,s,m):
     for i in range(78):walk(i,i,{i})
 
 def check(rows):
+    if not __debug__:raise RuntimeError("run without -O")
     found=set()
     witnesses=0
     for row in rows:

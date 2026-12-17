@@ -1,21 +1,11 @@
 module
 
-public import SmallGraphsPowerCycles.Basic
+public import SmallGraphsPowerCycles.Defs
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 public section
 namespace SmallGraphsPowerCycles
 open SimpleGraph SimpleGraph.Walk
-
-@[expose] def seven : SimpleGraph (Fin 7) :=
-  .fromRel fun a b => (a,b) ∈ ([(1,3),(3,4),(4,2),(5,1),(2,6),(3,5),(5,0),(0,6),(6,4)] :
-    List (Fin 7 × Fin 7))
-
-@[expose] def fifteen : SimpleGraph (Fin 15) :=
-  .fromRel fun a b => (a,b) ∈ inside
-
-@[expose] def hasPathLength {V : Type} (G : SimpleGraph V) (x y : V) (n : ℕ) : Prop :=
-  ∃ p : G.Walk x y, p.IsPath ∧ p.length = n
 
 section
 

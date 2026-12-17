@@ -25,3 +25,5 @@ PY
 ```
 
 The local experiment retained 71,759 propagation hints at order 13 and 1,413,158 at order 16. The latter took about 27 seconds of discovery and under a second of final SAT solving. These are measurements of a separate encoding. The graph proofs above do not use the lexicographic clauses. Going further requires a proof of symmetry reduction, a way to split the cases with proved coverage, and measurements of the combined certificate replay. Orders 11–23 remain outside the formalized lower bound.
+
+The optional `--all-pairs` flag compares each pair of rows instead of adjacent rows alone. Run it in a fresh temporary directory using the same commands above. At order 16 this reduced retained hints to 1,286,625 while increasing discovery time to roughly 34 seconds. Both experiments still need a graph-level proof for the symmetry constraints.

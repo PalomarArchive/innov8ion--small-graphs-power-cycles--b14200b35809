@@ -5,6 +5,7 @@ Run from this folder with Python 3.9+ and assertions enabled.
 ```sh
 python3 -B census.py certificate.json
 python3 -B verify.py certificate.json
+python3 -B test_certificate.py
 ```
 
 No dependencies beyond the Python standard library. These are exact finite experiments. A Lean proof of the reductions and checker is still needed. The generator checks all solutions by finite path-length sumsets. The independent verifier checks only the stated optimum, uniqueness of the base and one explicit 78-vertex witness, with no reliance on the solution counts or completeness of the listed cycles.
