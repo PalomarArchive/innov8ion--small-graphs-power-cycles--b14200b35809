@@ -133,7 +133,7 @@ base cycle. The same cycle may have different choices of starting point. -/
   ∃ (x y : V) (h : B.Adj y x) (q : B.Walk x y), (q.cons h).IsCycle ∧
     q.length + 1 = l ∧ ts = turns q y x
 
-/-- An explicit cubic graph with no power-of-two cycles through index k.
+/-- The graph is cubic and has no cycle of length 2^m for 0 ≤ m ≤ k.
 The vertex type fixes its order. -/
 @[expose] def Avoids {U : Type} [Fintype U] (G : SimpleGraph U) (k : ℕ) : Prop :=
   G.IsRegularOfDegree 3 ∧ ∀ m : ℕ, m ≤ k → ¬ hasCycle G (2^m)

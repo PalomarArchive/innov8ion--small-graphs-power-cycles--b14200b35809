@@ -13,7 +13,7 @@ project:
     f(4) ≤ 78 and f(6) ≤ 30,720. We prove the general construction from
     a cubic base of sufficient girth and a counting obstruction for 64-cycles.
     For nonempty graphs of minimum degree at least three, we prove the
-    4- or 8-cycle conclusion through order 10 of the paper’s 23.
+    4- or 8-cycle conclusion through order 16 of the paper’s 23.
   authors: ["David I. Goldstick"]
   responsible_maintainers: ["David I. Goldstick"]
   license: "Apache-2.0"
@@ -56,11 +56,11 @@ related_formalizations:
 status:
   scope: >-
     The twelve statements cover the Table 1 four-cycle claim, Theorem 2.1
-    through order 10, 24- and 78-vertex witnesses, the cycle-length equivalence
+    through order 16, 24- and 78-vertex witnesses, the cycle-length equivalence
     in Lemma 3.2, both gadget spectra, the H15 interval, Proposition 4.1,
     Theorem 4.2, the construction behind Theorem 5.1, a 30,720-vertex example
     and the counting obstruction of Lemma 5.2 in finite-family form.
-    We leave out orders 11–23 of the lower bound, orders 10–19 of Proposition 7.1,
+    We leave out orders 17–23 of the lower bound, orders 10–19 of Proposition 7.1,
     the 420-vertex graph, arbitrary Hamiltonian drawings, optimality, gadget
     classification and the full conjecture.
     The separate Python census of Section 6 is outside the Lean proofs.
@@ -102,15 +102,18 @@ fidelity:
     threshold, with no definition of a smallest known graph. The example for
     k = 6 uses a 2048-vertex base from Exoo et al. (arXiv:2511.07247)
     in place of 2176. We make no priority claim.
-    Small orders use Fin n with n positive. Lean verifies new refutations,
-    without assuming a SAT result or replaying Garcia’s archive. The 24- and
+    Small orders use Fin n with n positive. Lean verifies fresh refutations.
+    We fix some vertex labels through order 10. For orders 11–16 we prove
+    that a labelling satisfying the row comparisons exists. We express the
+    degree condition by excluding pairs of possible neighbours and check
+    the retained clauses without replaying Garcia’s archive. The 24- and
     78-vertex statements are existence claims without identifying the witnesses
     with published graphs. Likewise, boundSix states existence and the choice of
     the 2,048-vertex base appears in the proof.
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "GPT-6.3 Astra drafted the extension. The previous audits by GPT-6.2 Astra and Claude Opus 5.5 concerned the original two statements. In a fresh Stage 2 audit by a different model family, Claude Opus 5.5 passed all twelve statements and failed the record because five standalone notes omitted hypotheses. A fresh Opus 5.5 record review accepted those five revisions but failed the record on a source note that suggested complete coverage of Sections 3–5. After we narrowed the source note, another fresh Opus 5.5 review passed the Stage 2 record. The statements are unchanged. The first Stage 4 record audit by Claude Opus 5.5 failed because the window lemma’s comment described individual cycles. We revised it to describe attainable lengths. These are automated reviews."
+  notes: "GPT-6.3 Astra drafted the extension. The previous audits by GPT-6.2 Astra and Claude Opus 5.5 concerned the original two statements. In a fresh Stage 2 audit by a different model family, Claude Opus 5.5 passed all twelve statements and failed the record because five standalone notes omitted hypotheses. A fresh Opus 5.5 record review accepted those five revisions but failed the record on a source note that suggested complete coverage of Sections 3–5. After we narrowed the source note, another fresh Opus 5.5 review passed the Stage 2 record. Those statement verdicts concerned the version through order 10. The first Stage 4 record audit by Claude Opus 5.5 failed because the window lemma’s comment described individual cycles. We revised it to describe attainable lengths. For the extension through order 16, Claude Opus 5.5 independently reviewed the work of GPT-6.3 Astra in a fresh context. This different-family Stage 2 audit passed all twelve statements and the record. These are automated reviews."
 alignment:
   namespace: "SmallGraphsPowerCycles"
   inventory: "all-results"
@@ -124,22 +127,27 @@ alignment:
       lean: "SmallGraphsPowerCycles.smallOrders"
       module: "Solution"
       status: "partial"
-      note: "Every nonempty simple graph of minimum degree at least three on at most 10 vertices contains a 4- or 8-cycle. Orders 11–23 remain open here."
+      note: "Every nonempty simple graph of minimum degree at least three on at most 16 vertices contains a 4- or 8-cycle. Orders 17–23 remain open here."
     - source: "arXiv:2609.04686v1, Corollary 2.2, lower bound 24 and sharpness for avoiding 4 and 8"
       lean: "SmallGraphsPowerCycles.example24, SmallGraphsPowerCycles.smallOrders"
       module: "Solution"
       status: "partial"
-      note: "We exhibit a cubic graph on 24 vertices with no 4- or 8-cycle. Every simple graph on 1 to 10 vertices with minimum degree at least three has a 4- or 8-cycle. The lower bound of 24 remains unproved here."
+      note: "We exhibit a cubic graph on 24 vertices with no 4- or 8-cycle. Every simple graph on 1 to 16 vertices with minimum degree at least three has a 4- or 8-cycle. The lower bound of 24 remains unproved here."
     - source: "arXiv:2609.04686v1, Section 2.1, Table 1 caption, four-cycle bound"
       lean: "SmallGraphsPowerCycles.belowTen"
       module: "Solution"
       status: "proved"
       note: "Every nonempty simple graph of minimum degree at least three on fewer than ten vertices has a 4-cycle."
-    - source: "arXiv:2609.04686v1, Section 2.1 and Remark 2.3, lexicographic symmetry breaking and search reductions"
+    - source: "arXiv:2609.04686v1, Section 2.1, existence of a labelling satisfying the lexicographic row constraints"
+      lean: "VerifiedSat.Lex.orderExists"
+      module: "SmallGraphsPowerCycles.Lemmas.SatLex"
+      status: "proved"
+      note: "Every simple graph on Fin n admits a labelling in which each earlier adjacency row is lexicographically at least each later one after omitting the two corresponding columns. This supporting lemma is used for orders 11–16 and is not a separately compared theorem."
+    - source: "arXiv:2609.04686v1, Section 2.1 validation runs and Remark 2.3, minimal-counterexample reductions"
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "The small-order proofs use different labelling constraints."
+      note: "We do not formalize the reported validation runs or the suggested reductions for extending the search."
     - source: "arXiv:2609.04686v1, Lemma 3.2, window lemma"
       lean: "SmallGraphsPowerCycles.cycleWindow"
       module: "Solution"

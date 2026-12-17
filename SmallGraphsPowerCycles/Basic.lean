@@ -20,7 +20,7 @@ open SimpleGraph SimpleGraph.Walk
 open scoped Classical
 
 /-- The complete graph on four vertices meets both small-order hypotheses. -/
-theorem smallSanity : 0 < 4 ∧ 4 ≤ 9 ∧ 4 ≤ 10 ∧
+theorem smallSanity : 0 < 4 ∧ 4 ≤ 9 ∧ 4 ≤ 16 ∧
     ∀ v, 3 ≤ (⊤ : SimpleGraph (Fin 4)).degree v := by
   exact ⟨by decide, by decide, by decide, fun v => le_of_eq (IsRegularOfDegree.top v).symm⟩
 

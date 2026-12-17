@@ -11,4 +11,4 @@ public import SmallGraphsPowerCycles.Lemmas.Witnesses
 public import SmallGraphsPowerCycles.Lemmas.LargeBase
 public import SmallGraphsPowerCycles.Lemmas.Wiring
 public import SmallGraphsPowerCycles.Lemmas.Bounds
-public import SmallGraphsPowerCycles.Lemmas.SatCaption
+public import SmallGraphsPowerCycles.Lemmas.SatSixteen

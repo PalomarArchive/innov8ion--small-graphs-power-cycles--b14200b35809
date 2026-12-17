@@ -1,29 +1,58 @@
 # Small orders in Section 2
 
-Run `python3 tools/sat/regenerate.py --check` from the paper root with the pinned Lean toolchain. Omit `--check` to rewrite SatProof.lean. The generator uses temporary storage, Python's standard library and the CaDiCaL included with Lean. The build itself uses only the committed proof. A solver update may change the generated proof.
+For every nonempty simple graph of minimum degree at least three, Lean proves
+that orders 1–9 force a 4-cycle and orders 1–16 force a 4- or 8-cycle.
+The second result gives a lower bound of 17. Orders 17–23 of Theorem 2.1
+remain outside the proof.
 
-SatCaption and SatCombined cover every simple graph on Fin n of minimum degree at least three for 1 ≤ n ≤ 9 and 1 ≤ n ≤ 10 respectively. SatBridge labels one vertex 0 and three neighbours 1, 2, 3. At order 10, vertex 1 must have a neighbour outside those four unless 0,2,1,3,0 is a four-cycle. Give such a neighbour label 4. Requiring a neighbour outside each excluded pair expresses the minimum degree condition.
-
-The generator repeatedly adds up to 400 concrete eight-cycle exclusions from each satisfying assignment. Once unsatisfiable, it requests an LRAT proof and retains the dependencies of the empty clause. SatBridge checks every retained input. SatRup verifies positive reverse unit propagation hints against earlier clauses. The final clause must be empty. SatProof checks batches of 128 steps and includes a rejection test for a self-reference at every order. Neither solver correctness nor completeness of the blocker list is needed for the graph theorems.
-
-## Feasibility beyond ten
-
-A separate experiment uses lexicographic row constraints. To reproduce the search in a temporary directory, from the repository root run
+From the paper root run
 
 ```sh
-d=$(mktemp -d)
-cp tools/sat/study.py tools/sat/pack.py "$d/"
-python3 "$d/study.py" 10 16 --limit 90
-python3 - "$d" <<'PY'
-import sys
-from pathlib import Path
-sys.path.insert(0, sys.argv[1])
-import pack
-for n in range(10, 17):
-    print(n, pack.parse(Path(sys.argv[1]) / f'n{n}')[-1])
-PY
+python3 tools/sat/regenerate.py --check
 ```
 
-The local experiment retained 71,759 propagation hints at order 13 and 1,413,158 at order 16. The latter took about 27 seconds of discovery and under a second of final SAT solving. These are measurements of a separate encoding. The graph proofs above do not use the lexicographic clauses. Going further requires a proof of symmetry reduction, a way to split the cases with proved coverage, and measurements of the combined certificate replay. Orders 11–23 remain outside the formalized lower bound.
+This regenerates SatProof.lean and all the Order files in SatData in a
+temporary directory and compares them byte for byte. Omit `--check` to
+rewrite generated files. Use Python 3.9 or later and the pinned Lean
+toolchain. The generator calls its bundled CaDiCaL. Solver changes can
+alter the certificates. The Lean build reads the committed proof files
+and does not run a solver.
 
-The optional `--all-pairs` flag compares each pair of rows instead of adjacent rows alone. Run it in a fresh temporary directory using the same commands above. At order 16 this reduced retained hints to 1,286,625 while increasing discovery time to roughly 34 seconds. Both experiments still need a graph-level proof for the symmetry constraints.
+## From graphs to clauses
+
+For orders 4–10, SatBridge labels one vertex 0 and three neighbours 1, 2, 3.
+At order 10, vertex 1 must have a neighbour outside those four unless
+0,2,1,3,0 is a four-cycle. Give such a neighbour label 4. The minimum
+degree hypothesis rules out orders 1–3 directly.
+
+For orders 11–16, SatLex proves that every graph admits a labelling with
+lexicographically ordered adjacency rows. Choose a permutation maximizing
+the adjacency matrix in row order. If two rows are out of order after
+skipping their own columns, interchanging their labels increases the matrix.
+The proof compares every pair. The generator uses only adjacent rows.
+
+SatOrderedInput interprets the edge variables and the auxiliary variables
+for earlier differences between rows. SatOrdered checks that each retained
+input follows from the graph assumptions under this labelling. For the
+degree clauses, a vertex must have a neighbour outside each excluded
+pair. Every cycle blocker describes concrete edges on distinct vertices.
+The generator adds up to 400 eight-cycle blockers per satisfying model.
+It need not enumerate every possible cycle.
+
+## Checking the contradiction
+
+The generator keeps the dependencies of the empty clause. SatRup checks
+positive reverse unit propagation hints against earlier clauses.
+For orders 11–16, ordered.py packs clause masks into a lookup tree and
+splits the derivation into small batches. Three import chains bound the
+number of concurrent propagation modules. Each order has a checked
+refutation and a separate proof connecting the retained clauses to graphs.
+Rejection tests include an empty input and a self-reference at each of
+these orders.
+
+SatCaption and SatCombined handle the smaller cases. SatSixteen combines
+them with orders 11–16. The solver, generator and Garcia’s archived
+certificates supply no axioms.
+
+The optional `--all-pairs` mode of study.py is an experiment only.
+The committed proofs use the default adjacent comparisons for orders 11–16.

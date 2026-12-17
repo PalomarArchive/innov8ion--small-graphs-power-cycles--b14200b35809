@@ -53,7 +53,7 @@ def parse(d):
     (d/'core.txt').write_text(' '.join(str(k) for k in sorted(keep)[:nbase])+'\n')
     return nv,db,nbase,proof,nh
 
-def table(name,A,w,count,offset):
+def table(name,A,w,count,offset,*,direct=False):
     def block(a):
         v=0
         for j in reversed(a):
@@ -64,6 +64,8 @@ def table(name,A,w,count,offset):
     def tree(l,r):
         if l+1==r:return parts[l]
         m=(l+r)//2
+        if direct:
+            return f'(cond (Nat.ble _j {m-1}) {tree(l,m)} {tree(m,r)})'
         return '(if Nat.ble _j '+str(m-1)+' then '+tree(l,m)+' else '+tree(m,r)+')'
     return f'''def {name} (x : Nat) : Nat :=
   let i := Nat.sub x {offset}

@@ -133,7 +133,7 @@ base cycle. The same cycle may have different choices of starting point. -/
   ∃ (x y : V) (h : B.Adj y x) (q : B.Walk x y), (q.cons h).IsCycle ∧
     q.length + 1 = l ∧ ts = turns q y x
 
-/-- An explicit cubic graph with no power-of-two cycles through index k.
+/-- The graph is cubic and has no cycle of length 2^m for 0 ≤ m ≤ k.
 The vertex type fixes its order. -/
 @[expose] def Avoids {U : Type} [Fintype U] (G : SimpleGraph U) (k : ℕ) : Prop :=
   G.IsRegularOfDegree 3 ∧ ∀ m : ℕ, m ≤ k → ¬ hasCycle G (2^m)
@@ -172,8 +172,8 @@ theorem belowTen (n : ℕ) (hp : 0 < n) (hn : n ≤ 9)
     (G : SimpleGraph (Fin n)) (hd : ∀ v, 3 ≤ G.degree v) : hasCycle G 4 := by
   sorry
 
-/-- Theorem 2.1 through order ten. -/
-theorem smallOrders (n : ℕ) (hp : 0 < n) (hn : n ≤ 10)
+/-- Theorem 2.1 for nonempty graphs through order sixteen. -/
+theorem smallOrders (n : ℕ) (hp : 0 < n) (hn : n ≤ 16)
     (G : SimpleGraph (Fin n)) (hd : ∀ v, 3 ≤ G.degree v) : hasCycle G 4 ∨ hasCycle G 8 := by
   sorry
 
@@ -220,7 +220,7 @@ theorem upperBound {V : Type} [Fintype V] [Nonempty V] (B : SimpleGraph V)
     (∃ P, Wiring B P) ∧ ∀ P, Wiring B P → Avoids (replaceGraph B (fun _ => fifteen) P) k := by
   sorry
 
-/-- A concrete upper bound for f(6), using a base of order 2048. -/
+/-- A cubic graph on 30,720 vertices witnessing f(6) ≤ 30,720. -/
 theorem boundSix :
     Fintype.card (Fin 2048 × Fin 15) = 30720 ∧
     ∃ G : SimpleGraph (Fin 2048 × Fin 15), Avoids G 6 := by

@@ -21,8 +21,8 @@ by exhibiting graphs. It does not define the minimum.
 ## Other results
 
 * For nonempty simple graphs of minimum degree at least three, we prove
-  that orders 1–9 force a 4-cycle and orders 1–10 force a 4- or 8-cycle.
-  **Orders 11–23 remain open in this formalization.** The 24-vertex example
+  that orders 1–9 force a 4-cycle and orders 1–16 force a 4- or 8-cycle.
+  **Orders 17–23 remain open in this formalization.** The 24-vertex example
   establishes the existence half of the paper’s sharpness claim.
 * Cubic examples give *f*(3) ≤ 24, *f*(4) ≤ 78 and *f*(6) ≤ 30,720.
   The last uses a smaller base than the one cited in Garcia’s bound of
@@ -108,10 +108,13 @@ the certificate excludes.
 [The finite witnesses](SmallGraphsPowerCycles/Lemmas/Witnesses.lean) use
 neighbour tables and a search for simple cycles starting at their least
 vertex. Lean checks the distance estimates that allow pruning.
-[The SAT proofs](tools/sat/README.md) use a different argument for the
-universal statements through order ten. Lean checks the reduction from
-graphs, the retained input clauses and the propagation hints. These are
-fresh certificates, independent of the paper’s SAT archive.
+[The SAT proofs](tools/sat/README.md) cover all nonempty orders through 16.
+Through order 10 we fix labels for a vertex and some of its neighbours.
+For orders 11–16, [the symmetry lemma](SmallGraphsPowerCycles/Lemmas/SatLex.lean)
+shows that every graph can be relabelled to satisfy the row comparisons.
+Lean checks the graph interpretation of every retained input clause and
+the propagation steps leading to a contradiction. The certificates are
+independent of the paper’s SAT archive.
 
 ## Reproducing the checks
 
@@ -132,7 +135,7 @@ lake build
 
 Omit `--check` on a generator to rewrite its output. The SAT generator
 uses the solver bundled with Lean. For local
-kernel replay use `./scripts/kernels-local.sh`. On Linux with bubblewrap
+kernel replay use `./scripts/kernels-local.sh --con-ron-timeout 600`. On Linux with bubblewrap
 available, use `./scripts/run-comparator.sh --skip-cache` for sandboxed comparison.
 
 ## Results in the paper
@@ -141,10 +144,11 @@ available, use `./scripts/run-comparator.sh --skip-cache` for sandboxed comparis
 | In the paper | Lean declaration | Status | Note |
 |---|---|---|---|
 | arXiv:2609.04686v1, Section 1, equation (1), elementary reformulation via f(k) | none | not formalized | We do not define f or state this equivalence in Lean. |
-| arXiv:2609.04686v1, Theorem 2.1 (also abstract, introduction and Table 1), orders through 23 | `SmallGraphsPowerCycles.smallOrders` | partial | Every nonempty simple graph of minimum degree at least three on at most 10 vertices contains a 4- or 8-cycle. Orders 11–23 remain open here. |
-| arXiv:2609.04686v1, Corollary 2.2, lower bound 24 and sharpness for avoiding 4 and 8 | `SmallGraphsPowerCycles.example24`<br>`SmallGraphsPowerCycles.smallOrders` | partial | We exhibit a cubic graph on 24 vertices with no 4- or 8-cycle. Every simple graph on 1 to 10 vertices with minimum degree at least three has a 4- or 8-cycle. The lower bound of 24 remains unproved here. |
+| arXiv:2609.04686v1, Theorem 2.1 (also abstract, introduction and Table 1), orders through 23 | `SmallGraphsPowerCycles.smallOrders` | partial | Every nonempty simple graph of minimum degree at least three on at most 16 vertices contains a 4- or 8-cycle. Orders 17–23 remain open here. |
+| arXiv:2609.04686v1, Corollary 2.2, lower bound 24 and sharpness for avoiding 4 and 8 | `SmallGraphsPowerCycles.example24`<br>`SmallGraphsPowerCycles.smallOrders` | partial | We exhibit a cubic graph on 24 vertices with no 4- or 8-cycle. Every simple graph on 1 to 16 vertices with minimum degree at least three has a 4- or 8-cycle. The lower bound of 24 remains unproved here. |
 | arXiv:2609.04686v1, Section 2.1, Table 1 caption, four-cycle bound | `SmallGraphsPowerCycles.belowTen` | proved | Every nonempty simple graph of minimum degree at least three on fewer than ten vertices has a 4-cycle. |
-| arXiv:2609.04686v1, Section 2.1 and Remark 2.3, lexicographic symmetry breaking and search reductions | none | not formalized | The small-order proofs use different labelling constraints. |
+| arXiv:2609.04686v1, Section 2.1, existence of a labelling satisfying the lexicographic row constraints | `VerifiedSat.Lex.orderExists` | proved | Every simple graph on Fin n admits a labelling in which each earlier adjacency row is lexicographically at least each later one after omitting the two corresponding columns. This supporting lemma is used for orders 11–16 and is not a separately compared theorem. |
+| arXiv:2609.04686v1, Section 2.1 validation runs and Remark 2.3, minimal-counterexample reductions | none | not formalized | We do not formalize the reported validation runs or the suggested reductions for extending the search. |
 | arXiv:2609.04686v1, Lemma 3.2, window lemma | `SmallGraphsPowerCycles.cycleWindow` | adapted | For a cubic base, arbitrary internal graphs on a common label type and any attachment map, the expansion has a cycle of length n exactly when one copy has such a cycle or a simple base cycle has length n after adding the lengths of chosen simple paths between the attachments facing the previous and next base vertices at each visit. The statement does not identify the projection of a particular cycle. |
 | arXiv:2609.04686v1, Section 3, H7 and H15 cycle spectra, avoidance of powers of two and terminal path lengths | `SmallGraphsPowerCycles.spectra` | proved | We determine all simple cycle lengths in H7 and H15 and all simple path lengths between each pair of terminals. Neither cycle spectrum contains a power of two. |
 | arXiv:2609.04686v1, Section 3, H15 interval formula | `SmallGraphsPowerCycles.interval` | proved | Replace each vertex of a cubic base by H15, assigning the three incident edges bijectively to u, v and w. For a fixed base cycle of length ℓ with a visits through u, counting one link per edge and one simple internal path per visit gives exactly the integers from 6ℓ − 2a through 15ℓ. |

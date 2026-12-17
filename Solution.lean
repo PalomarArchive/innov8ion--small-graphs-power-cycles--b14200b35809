@@ -45,10 +45,10 @@ theorem belowTen (n : ℕ) (hp : 0 < n) (hn : n ≤ 9)
     (G : SimpleGraph (Fin n)) (hd : ∀ v, 3 ≤ G.degree v) : hasCycle G 4 := by
   exact VerifiedSat.throughNine n hp hn G hd
 
-/-- Theorem 2.1 through order ten. -/
-theorem smallOrders (n : ℕ) (hp : 0 < n) (hn : n ≤ 10)
+/-- Theorem 2.1 for nonempty graphs through order sixteen. -/
+theorem smallOrders (n : ℕ) (hp : 0 < n) (hn : n ≤ 16)
     (G : SimpleGraph (Fin n)) (hd : ∀ v, 3 ≤ G.degree v) : hasCycle G 4 ∨ hasCycle G 8 := by
-  exact VerifiedSat.throughTen n hp hn G hd
+  exact VerifiedSat.throughSixteen n hp hn G hd
 
 theorem example24 : ∃ G : SimpleGraph (Fin 24), G.IsRegularOfDegree 3 ∧
     ¬ hasCycle G 4 ∧ ¬ hasCycle G 8 := by
@@ -95,7 +95,7 @@ theorem upperBound {V : Type} [Fintype V] [Nonempty V] (B : SimpleGraph V)
     (∃ P, Wiring B P) ∧ ∀ P, Wiring B P → Avoids (replaceGraph B (fun _ => fifteen) P) k := by
   exact ⟨by simp [Nat.mul_comm], existsWiring B hB, fun _ hP => expansionBound hB hP hk hg⟩
 
-/-- A concrete upper bound for f(6), using a base of order 2048. -/
+/-- A cubic graph on 30,720 vertices witnessing f(6) ≤ 30,720. -/
 theorem boundSix :
     Fintype.card (Fin 2048 × Fin 15) = 30720 ∧
     ∃ G : SimpleGraph (Fin 2048 × Fin 15), Avoids G 6 := by
