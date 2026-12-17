@@ -1,125 +1,187 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# formalization.yaml v0.4. Replace every TEMPLATE value before submitting.
-# Replace a placeholder list with [] only when its adjacent comment permits it;
-# lists described as required must remain nonempty.
 version: "v0.4"
-
 project:
-  name: "TEMPLATE: name of the formalization"
+  name: "A Correction to Exoo’s 450-Vertex Construction for the Erdős–Gyárfás Conjecture"
   description: >-
-    TEMPLATE: concise public account of the mathematical content and principal
-    results of the formalization
-  # Required nonempty list of name strings or mappings with a nonempty name.
-  authors:
-    - "TEMPLATE: formalizer name"
-  # Required root licence. Keep this in sync with the Apache-2.0 LICENSE file.
+    In Daniel Garcia’s labelling, the Tutte–Coxeter graph contains an 8-cycle
+    alternating between chords and outer edges. Geoffrey Exoo’s original expansion
+    contains a 32-cycle. Garcia’s repaired assignment gives a cubic graph on
+    450 vertices with no simple cycles of lengths 4, 8, 16 or 32, preserving
+    the bound f(5) ≤ 450.
+  authors: ["David I. Goldstick"]
+  responsible_maintainers: ["David I. Goldstick"]
   license: "Apache-2.0"
-  # Required nonempty list of name strings or mappings with a nonempty name.
-  # For a thin wrapper, name people responsible for this submitted wrapper;
-  # submission authorization separately covers the underlying formalization.
-  responsible_maintainers:
-    - "TEMPLATE: person responsible for this formalization"
-
-# Omit repository for an ordinary project: Palomar treats this submitted
-# repository as the substantive proof development. If this repository is only
-# a thin Comparator wrapper, uncomment and pin the actual formalization in this
-# exact shape:
-# repository:
-#   substantive_formalization:
-#     id: "TEMPLATE: owner/repository or https://github.com/owner/repository"
-#     revision: "TEMPLATE: full 40-character lowercase commit SHA"
-
 classification:
-  # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
-  # MSC 2020 identifiers such as 03B35.
-  arxiv: ["TEMPLATE: official arXiv identifier such as math.LO"]
-  msc2020: ["TEMPLATE: five-character MSC 2020 identifier such as 03B35"]
-
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C35"]
 sources:
-  # Sources must be nonempty. Every source needs a title and relationship; the
-  # relationship must be exactly formalizes, adapts, independently-proves,
-  # background, or other.
-  # Choose one result origin:
-  # - For a theorem first presented by this formalization, set one source to
-  #   type: original-proof and relationship: other. All additional source
-  #   relationships must be background or other.
-  # - Otherwise, omit type: original-proof and give at least one source a
-  #   formalizes, adapts, or independently-proves relationship. A new proof of
-  #   a known published result is source-based and uses independently-proves.
-  # Type, authors, contributors, id, location, note, license, and
-  # author_endorsement are optional; remove them when genuinely inapplicable.
-  # Authors are bibliographic authors. Contributors record other source roles,
-  # with one name and free-form role such as editor or problem-proposer.
-  # Type is a concise free-text
-  # description such as article, paper, book, formalization, web post, folklore,
-  # conversation, or other. The exact value original-proof is reserved for the
-  # result-origin declaration described above.
-  # Original-result example:
-  # - title: "TEMPLATE: describe the result first presented here"
-  #   type: original-proof
-  #   relationship: other
-  - title: "TEMPLATE: title of the mathematical source"
-    authors:
-      - "TEMPLATE: source author"
-    contributors:
-      - name: "TEMPLATE: source contributor"
-        role: "TEMPLATE: contributor role, for example editor or problem-proposer"
-    id: "TEMPLATE: stable identifier or versioned URL"
-    type: "TEMPLATE: concise source kind, for example article, book, or formalization"
-    location: "TEMPLATE: stable URL or bibliographic location, if available"
-    relationship: "TEMPLATE: formalizes, adapts, independently-proves, background, or other"
-    note: "TEMPLATE: explain relationship or author_endorsement: other; otherwise remove"
-    license: "TEMPLATE: source license or unknown"
-    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
-
+  - title: "Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k)"
+    type: "paper"
+    authors: ["Daniel Garcia"]
+    id: "arXiv:2609.04686v1"
+    location: "https://arxiv.org/abs/2609.04686v1"
+    relationship: "formalizes"
+    note: "Section 4 with the gadget of Section 3 and the assignment of Appendix A."
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Three graphs and the Erdős–Gyárfás conjecture"
+    authors: ["Geoffrey Exoo"]
+    id: "arXiv:1403.5636"
+    relationship: "background"
+    note: "The original construction is interpreted in Garcia’s labelling."
 related_formalizations:
-  # Remove this field or use [] when none are known.
-  - id: "TEMPLATE: stable URL or identifier for earlier formalization"
-    relationship: "TEMPLATE: builds-on, adapts, independent, supersedes, or other"
-    note: "TEMPLATE: explain the relationship"
-
+  - id: "https://github.com/hipotures/heg"
+    relationship: "independent"
+    note: "Related gadget techniques and a different 370-vertex witness for a stronger numerical bound. No priority claim for the bound."
+  - id: "https://github.com/thatnealpatel/proofs"
+    relationship: "independent"
+    note: "Related conditional arithmetic consequence of the H15 window."
+  - id: "https://github.com/ChironTheCentaur/rh-lab-public"
+    relationship: "independent"
+    note: "Six78 concerns different 78-vertex graphs."
 status:
   scope: >-
-    TEMPLATE: state exactly what is and is not formalized, including any weaker
-    theorem, changed hypotheses, or omitted material.
-  # Count the proof development, excluding Challenge.lean's deliberate sorry.
-  # Replace each count with an unquoted nonnegative integer, for example 0.
-  sorry_count: "TEMPLATE: unquoted nonnegative integer"
-  sorry_in_definitions: "TEMPLATE: unquoted nonnegative integer"
-  axioms: ["TEMPLATE: declaration names, or replace this list with []"]
-  # status.main_results is optional. Add it only when a short curated
-  # project-level list is useful; it need not mirror Comparator declarations.
-
+    Proposition 4.1 and Theorem 4.2 only. We specify the alternating base cycle,
+    a 32-cycle existence claim for the original expansion, and all four exclusions
+    and cubicity for the repaired graph. No claim about arbitrary Hamiltonian
+    drawings, optimality, the 24-vertex result, the general window calculus,
+    the larger bounds or the full Erdős–Gyárfás conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
-    - method: "TEMPLATE: manual, copilot, agent, autonomous, or other"
-      models: ["TEMPLATE: model names, or replace this list with []"]
-      framework: "TEMPLATE: framework name, or n/a"
-      tool_setup: "TEMPLATE: exact detail, such as AI-assisted, editors, tactics, agents, or other tools used"
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "GPT-6.2 Astra", "Claude Opus 5.5"]
+      framework: "Codex in T3 Code"
+      tool_setup: "Astra High implementation, Mathlib source search, exact Python checks and Lean 4.37.0. Independent audits through T3 Code with Astra 6.2 Ultra and Opus 5.5 Extra High."
       cost:
-        wall_time: "TEMPLATE: approximate elapsed effort"
-        spend_usd: "TEMPLATE: amount, subscription-based, or not tracked"
-        hardware: "TEMPLATE: local machine, API-only, or other"
-      prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
-  spend_usd: "TEMPLATE: total amount, subscription-based, or not tracked"
-  notes: "TEMPLATE: describe the overall human and automation workflow"
-
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local Mac and hosted inference"
+      prompting_notes: "Formalize the two Section 4 results under the Palomar template protocol."
+  spend_usd: "subscription-based"
+  notes: "The maintainer selected the scope. AI assisted with implementation and checks."
 fidelity:
-  divergences: "TEMPLATE: all known divergences from the cited source, or none known"
-
+  divergences: >-
+    The bound f(5) ≤ 450 is stated by exhibiting the graph on Fin 30 × Fin 15.
+    We do not define f separately. The Tutte–Coxeter graph uses Garcia’s edge
+    list without a comparison to other presentations.
+    For the two unassigned ports we use successor, predecessor, chord order,
+    skipping the selected edge. Swapping the two H₇ copies exchanges v and w
+    as noted in Appendix A. We do not formalize this isomorphism. Undirected edges may be listed in reverse.
+    The exclusion argument uses distance certificates on removing a link
+    instead of proving the general window lemma. No SAT results are assumed.
 review:
-  status: "TEMPLATE: honest review status, for example self-assessed"
-  reviewers:
-    - "TEMPLATE: reviewer name, or none"
-  notes: "TEMPLATE: describe statement audits and mathematical review performed"
-
+  status: "self-assessed"
+  reviewers: []
+  notes: "GPT-6.3 Astra drafted the statements. In separate fresh audits, GPT-6.2 Astra passed the statements and flagged the description, and Claude Opus 5.5 passed both statements and record. We separated the two cycle claims in the description. These are automated audits."
 alignment:
-  namespace: "TEMPLATE: project namespace"
+  namespace: "SmallGraphsPowerCycles"
+  inventory: "all-results"
   statements:
-    - source: "TEMPLATE: source theorem or section"
-      lean: "TEMPLATE: fully qualified Lean declaration"
-      module: "TEMPLATE: Lean module containing the declaration"
-      status: "TEMPLATE: proved, partial, adapted, or other honest description"
-      note: "TEMPLATE: explain the correspondence and any qualifications"
-
-acknowledgements: "TEMPLATE: libraries, tools, and people to credit"
+    - source: "arXiv:2609.04686v1, Section 1, equation (1), elementary reformulation via f(k)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "The global equivalence is outside Section 4."
+    - source: "arXiv:2609.04686v1, Theorem 2.1 (also introduction and Table 1), orders through 23"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No formal replay of the SAT ladder."
+    - source: "arXiv:2609.04686v1, Corollary 2.2, lower bound 24 and sharpness for avoiding 4 and 8"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "The 24-vertex extremal problem is outside scope."
+    - source: "arXiv:2609.04686v1, Section 2.1, Table 1 caption and Remark 2.3, C4-free order, soundness of lexicographic symmetry breaking and reductions"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No general minimum degree lower bounds or search reductions."
+    - source: "arXiv:2609.04686v1, Lemma 3.2, window lemma"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Only the specific Section 4 graphs are addressed."
+    - source: "arXiv:2609.04686v1, Section 3, H7 and H15 terminal paths, internal spectra and length intervals"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "The full spectra and interval formulas are outside scope."
+    - source: "arXiv:2609.04686v1, Proposition 4.1 (also abstract and introduction)"
+      lean: "SmallGraphsPowerCycles.original"
+      module: "Solution"
+      status: "proved"
+      note: "The Tutte–Coxeter cycle 0–17–18–5–6–23–22–1–0 alternates chords and outer edges. Exoo’s expansion with u facing the chord, v the successor and w the predecessor contains a 32-cycle."
+    - source: "arXiv:2609.04686v1, Theorem 4.2 (also abstract, introduction and Appendix A construction)"
+      lean: "SmallGraphsPowerCycles.repaired"
+      module: "Solution"
+      status: "proved"
+      note: "The explicit Appendix A expansion is cubic on 450 vertices without 4-, 8-, 16- or 32-cycles, witnessing f(5) ≤ 450."
+    - source: "arXiv:2609.04686v1, Remark 4.3, G78, G420, literal orientation and count of valid orientations"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Other reconstructions and the orientation count are outside scope."
+    - source: "arXiv:2609.04686v1, Theorem 5.1 (also abstract and introduction), general bound and f(6)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No asymptotic family or 32,640-vertex construction."
+    - source: "arXiv:2609.04686v1, Lemma 5.2, counting obstruction"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "The 64-cycle obstruction is outside scope."
+    - source: "arXiv:2609.04686v1, Abstract and introduction, exclusion of bases of girth at most 13"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No general girth obstruction is claimed."
+    - source: "arXiv:2609.04686v1, Section 5, exponent comparison, thresholds for 64, cage counts, AGL examples, edge counts and orientation tests"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "These consequences and searches are outside scope."
+    - source: "arXiv:2609.04686v1, Proposition 6.1 (also abstract and introduction), optimal order 78 and uniqueness of base"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No optimality search."
+    - source: "arXiv:2609.04686v1, Proposition 6.2, vertex and edge gadget censuses"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No classification of gadgets."
+    - source: "arXiv:2609.04686v1, Section 6, H7 prime path sets and proposed two-terminal obstruction route"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Other gadgets and the conditional construction are outside scope."
+    - source: "arXiv:2609.04686v1, Proposition 7.1, short even cycles through order 19"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No SAT replay."
+    - source: "arXiv:2609.04686v1, Section 7, lower bound 20 for the proposed base"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "This consequence of Proposition 7.1 is outside scope."
+    - source: "arXiv:2609.04686v1, Remark 7.2, congruence obstruction"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "No general divisibility theorem."
+    - source: "arXiv:2609.04686v1, Section 8, computational checks of graph data and DRAT certificates"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "We do not verify the archive or its SAT pipeline."
+    - source: "arXiv:2609.04686v1, Appendix A, exchange of v and w, 12 chord choices and coverage of 90 cycles"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "The assignment is used directly without asserting these auxiliary facts."
+acknowledgements: "Daniel Garcia for the correction and repair, Geoffrey Exoo for the construction, and the Lean, Mathlib and Palomar communities for the tools."

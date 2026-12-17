@@ -1,16 +1,20 @@
 cff-version: 1.2.0
-message: "If you use this formalization, please cite it using the metadata below."
-title: "TEMPLATE: Formalization of <Paper Title> in Lean 4"
+message: "Please cite this formalization if you use it."
+title: "Lean 4 Formalization of A Correction to Exoo’s 450-Vertex Construction for the Erdős–Gyárfás Conjecture"
 version: "1.0.0"
 license: "Apache-2.0"
-repository-code: "TEMPLATE: https://github.com/<owner>/<repo>"
+repository-code: "https://github.com/innov8ion/small-graphs-power-cycles"
 authors:
-  - family-names: "TEMPLATE: Last"
-    given-names: "TEMPLATE: First"
-    orcid: "TEMPLATE: https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Goldstick"
+    given-names: "David I."
+    orcid: "https://orcid.org/0009-0000-3722-2887"
 references:
   - type: article
-    title: "TEMPLATE: Original Paper Title"
+    title: "Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k)"
+    authors:
+      - family-names: "Garcia"
+        given-names: "Daniel"
+    year: 2026
     identifiers:
       - type: other
-        value: "TEMPLATE: arXiv:YYYY.NNNNNv1"
+        value: "arXiv:2609.04686v1"

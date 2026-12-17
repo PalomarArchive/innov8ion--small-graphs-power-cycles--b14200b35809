@@ -1,0 +1,8 @@
+{
+  "challenge_sha256": "0f609997a43bc8e09b2b40a4feaa5259f1c40f6bd96668f924d3c64e0ad7a67d",
+  "comparator_sha256": "ad4488f30af80fb67a9d2759f91ed27b270360340d97abe4dab695b8852e0d79",
+  "auditor": "GPT-6.2 Astra (Ultra, fresh context)",
+  "drafter": "GPT-6.3 Astra (High)",
+  "same_model_audit": false,
+  "recorded_utc": "2026-12-17T03:59:22Z"
+}

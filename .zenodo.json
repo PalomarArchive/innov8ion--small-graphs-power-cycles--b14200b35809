@@ -1,26 +1,25 @@
 {
-  "title": "TEMPLATE: Formalization of <Paper Title> in Lean 4",
+  "title": "Lean 4 Formalization of A Correction to Exoo’s 450-Vertex Construction for the Erdős–Gyárfás Conjecture",
   "version": "1.0.0",
-  "description": "TEMPLATE: Machine-checked Lean 4 formalization of <Paper Title>.",
+  "description": "<p>Daniel Garcia’s <em>Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k)</em> (<a href=\"https://arxiv.org/abs/2609.04686v1\">arXiv:2609.04686v1</a>) corrects a construction of Geoffrey Exoo.</p><p>This Lean 4 project covers Proposition 4.1 and Theorem 4.2. The original expansion contains a 32-cycle. The repaired cubic graph has 450 vertices and no simple cycle of length 4, 8, 16 or 32. The 24-vertex lower bound, general bounds and gadget classifications are outside the formalization.</p>",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
   "creators": [
     {
-      "name": "TEMPLATE: Last, First",
-      "affiliation": "TEMPLATE: Affiliation",
-      "orcid": "TEMPLATE: 0000-0000-0000-0000"
+      "name": "Goldstick, David I.",
+      "orcid": "0009-0000-3722-2887"
     }
   ],
   "keywords": [
     "Lean 4",
-    "formal-verification",
-    "Palomar",
-    "TEMPLATE: domain"
+    "graph theory",
+    "formal verification",
+    "Palomar"
   ],
   "related_identifiers": [
     {
-      "identifier": "TEMPLATE: arXiv:YYYY.NNNNNv1",
+      "identifier": "arXiv:2609.04686v1",
       "relation": "cites",
       "resource_type": "publication-preprint"
     }
