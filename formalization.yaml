@@ -26,7 +26,7 @@ sources:
     id: "arXiv:2609.04686v1"
     location: "https://arxiv.org/abs/2609.04686v1"
     relationship: "formalizes"
-    note: "Sections 3–5, Appendix A’s assignment, and part of Section 2."
+    note: "We formalize selected results from Sections 2–5 and 7 and use the assignment in Appendix A. The results table identifies the partial results and adaptations."
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
   - title: "Three graphs and the Erdős–Gyárfás conjecture"
@@ -103,11 +103,12 @@ fidelity:
     Small orders use Fin n with n positive. Lean verifies new refutations,
     without assuming a SAT result or replaying Garcia’s archive. The 24- and
     78-vertex statements are existence claims without identifying the witnesses
-    with published graphs.
+    with published graphs. Likewise, boundSix states existence and the choice of
+    the 2,048-vertex base appears in the proof.
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "GPT-6.3 Astra drafted the extension. The previous audits by GPT-6.2 Astra and Claude Opus 5.5 concerned the original two statements. In a fresh Stage 2 audit by a different model family, Claude Opus 5.5 passed all twelve statements and failed the record because five standalone notes omitted hypotheses. We revised those notes without changing the statements."
+  notes: "GPT-6.3 Astra drafted the extension. The previous audits by GPT-6.2 Astra and Claude Opus 5.5 concerned the original two statements. In a fresh Stage 2 audit by a different model family, Claude Opus 5.5 passed all twelve statements and failed the record because five standalone notes omitted hypotheses. A fresh Opus 5.5 record review accepted those five revisions but failed the record on a source note that suggested complete coverage of Sections 3–5. We narrowed that note. The statements are unchanged."
 alignment:
   namespace: "SmallGraphsPowerCycles"
   inventory: "all-results"
@@ -141,7 +142,7 @@ alignment:
       lean: "SmallGraphsPowerCycles.cycleWindow"
       module: "Solution"
       status: "adapted"
-      note: "For a cubic base, arbitrary internal graphs on a common label type and any attachment map, the expansion has a cycle of length n exactly when one copy has such a cycle or a simple base cycle has length n after adding the lengths of chosen simple paths between its attachments at each visit. The statement does not identify the projection of a particular cycle."
+      note: "For a cubic base, arbitrary internal graphs on a common label type and any attachment map, the expansion has a cycle of length n exactly when one copy has such a cycle or a simple base cycle has length n after adding the lengths of chosen simple paths between the attachments facing the previous and next base vertices at each visit. The statement does not identify the projection of a particular cycle."
     - source: "arXiv:2609.04686v1, Section 3, H7 and H15 cycle spectra, avoidance of powers of two and terminal path lengths"
       lean: "SmallGraphsPowerCycles.spectra"
       module: "Solution"
