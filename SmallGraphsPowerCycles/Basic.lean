@@ -24,7 +24,7 @@ theorem smallSanity : 0 < 4 ∧ 4 ≤ 9 ∧ 4 ≤ 10 ∧
     ∀ v, 3 ≤ (⊤ : SimpleGraph (Fin 4)).degree v := by
   exact ⟨by decide, by decide, by decide, fun v => le_of_eq (IsRegularOfDegree.top v).symm⟩
 
-/-- The explicit 2048-vertex base meets the full girth hypothesis at k = 6.
+/-- A 2048-vertex base meets the full girth hypothesis at k = 6.
 It also supplies a cubic base and a wiring for the window construction. -/
 theorem girthSanity : ∃ B : SimpleGraph (Fin 2048), B.IsRegularOfDegree 3 ∧
     (∀ x (p : B.Walk x x), p.IsCycle → 2^(6-2) < p.length) ∧ ∃ P, Wiring B P := by
@@ -101,9 +101,9 @@ private theorem counts : ∀ v w, B₀.Adj v w → 2 ≤ ∑ t ∈ family, count
 end
 
 section
-/-- Three Hamilton cycles on a 14-vertex cubic bipartite graph cover every
-edge twice. They supply both a cycle for the interval and the full counting
-hypotheses at length 14, where 9 times 3 is strictly below 14 times 2. -/
+/-- There is a wired cubic graph on 14 vertices with a family of 14-cycle tours
+covering every edge at least twice. The family satisfies the strict counting
+inequality and supplies a base cycle for the interval theorem. -/
 theorem countingSanity :
     ∃ (B : SimpleGraph (Fin 14)) (P : Fin 14 → Fin 14 → Fin 15)
       (C : Finset (List (Fin 14 × Fin 14 × Fin 14))),

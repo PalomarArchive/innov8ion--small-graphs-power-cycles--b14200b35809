@@ -5,9 +5,10 @@ project:
     In Geoffrey Exoo’s labelling as given by Daniel Garcia, the Tutte–Coxeter graph
     contains an 8-cycle alternating between chords and outer edges. The expansion
     with u facing the chord, v the successor and w the predecessor contains a
-    32-cycle. Garcia’s repaired assignment gives a cubic graph on
-    450 vertices with no simple cycles of lengths 4, 8, 16 or 32, preserving
-    the bound f(5) ≤ 450. We also prove the cycle-length window lemma,
+    32-cycle. For the repair, we use Garcia’s Appendix A choice for u and
+    assign v then w to the remaining neighbours in successor, predecessor,
+    chord order. This gives a cubic graph on 450 vertices with no simple
+    cycles of lengths 4, 8, 16 or 32, preserving the bound f(5) ≤ 450. We also prove the cycle-length window lemma,
     compute both gadget spectra and give cubic witnesses for f(3) ≤ 24,
     f(4) ≤ 78 and f(6) ≤ 30,720. We prove the general construction from
     a cubic base of sufficient girth and a counting obstruction for 64-cycles.
@@ -41,7 +42,7 @@ sources:
     id: "arXiv:2511.07247v3"
     location: "https://arxiv.org/abs/2511.07247v3"
     relationship: "background"
-    note: "The 2,048-vertex cubic graph used for the bound on f(6) comes from this work. Lean checks its cubicity and the lower bound of 17 on its girth."
+    note: "The 2,048-vertex cubic graph used for the bound on f(6) comes from this work. Lean checks cubicity and girth at least 17 from the committed tables. It does not verify the relabelling from the original graph6 file."
 related_formalizations:
   - id: "https://github.com/hipotures/heg"
     relationship: "independent"
@@ -59,8 +60,9 @@ status:
     in Lemma 3.2, both gadget spectra, the H15 interval, Proposition 4.1,
     Theorem 4.2, the construction behind Theorem 5.1, a 30,720-vertex example
     and the counting obstruction of Lemma 5.2 in finite-family form.
-    We leave open orders 11–23 of the lower bound, arbitrary Hamiltonian
-    drawings, optimality, gadget classification and the full conjecture.
+    We leave out orders 11–23 of the lower bound, orders 10–19 of Proposition 7.1,
+    the 420-vertex graph, arbitrary Hamiltonian drawings, optimality, gadget
+    classification and the full conjecture.
     The separate Python census of Section 6 is outside the Lean proofs.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -108,7 +110,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "GPT-6.3 Astra drafted the extension. The previous audits by GPT-6.2 Astra and Claude Opus 5.5 concerned the original two statements. In a fresh Stage 2 audit by a different model family, Claude Opus 5.5 passed all twelve statements and failed the record because five standalone notes omitted hypotheses. A fresh Opus 5.5 record review accepted those five revisions but failed the record on a source note that suggested complete coverage of Sections 3–5. After we narrowed the source note, another fresh Opus 5.5 review passed the Stage 2 record. The statements are unchanged. These are automated reviews."
+  notes: "GPT-6.3 Astra drafted the extension. The previous audits by GPT-6.2 Astra and Claude Opus 5.5 concerned the original two statements. In a fresh Stage 2 audit by a different model family, Claude Opus 5.5 passed all twelve statements and failed the record because five standalone notes omitted hypotheses. A fresh Opus 5.5 record review accepted those five revisions but failed the record on a source note that suggested complete coverage of Sections 3–5. After we narrowed the source note, another fresh Opus 5.5 review passed the Stage 2 record. The statements are unchanged. The first Stage 4 record audit by Claude Opus 5.5 failed because the window lemma’s comment described individual cycles. We revised it to describe attainable lengths. These are automated reviews."
 alignment:
   namespace: "SmallGraphsPowerCycles"
   inventory: "all-results"
@@ -157,7 +159,7 @@ alignment:
       lean: "SmallGraphsPowerCycles.original"
       module: "Solution"
       status: "proved"
-      note: "In Exoo’s labelling as given by Garcia, the Tutte–Coxeter cycle 0–17–18–5–6–23–22–1–0 alternates chords and outer edges. Exoo’s expansion with u facing the chord, v the successor and w the predecessor contains a 32-cycle."
+      note: "In Exoo’s labelling as given by Garcia, the Tutte–Coxeter cycle 0–17–18–5–6–23–22–1–0 alternates chords and outer edges. Exoo’s expansion with u facing the chord, v the successor and w the predecessor contains a 32-cycle. We do not formalize the Appendix A isomorphism for other v and w choices."
     - source: "arXiv:2609.04686v1, Theorem 4.2 (also abstract, introduction and Appendix A construction)"
       lean: "SmallGraphsPowerCycles.repaired"
       module: "Solution"

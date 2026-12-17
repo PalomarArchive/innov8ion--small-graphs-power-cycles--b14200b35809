@@ -176,9 +176,9 @@ private theorem const_on_walk {V A : Type} {G : SimpleGraph V} {u v : V}
     · rfl
     · exact (ih (fun x z h => he x z (by simp [h])) y hy).trans (he a b (by simp)).symm
 
-/-- The window lemma. Every simple cycle either stays inside a copy or
-is obtained by choosing a base cycle and a simple path at every visit.
-The port function only matters on adjacent pairs. -/
+/-- For a cubic base, the expansion has a simple cycle of length n exactly when
+one copy has such a cycle or n is the length of a simple base cycle plus the lengths
+of simple paths joining the incoming and outgoing ports at each visit. -/
 theorem windowLemma [B.LocallyFinite] (hB : B.IsRegularOfDegree 3) (n : ℕ) :
     hasCycle (replaceGraph B H portAt) n ↔ (∃ x, hasCycle (H x) n) ∨ window B H portAt n := by
   constructor

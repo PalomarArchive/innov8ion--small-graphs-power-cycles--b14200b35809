@@ -87,8 +87,8 @@ private theorem const_on_walk {V A : Type} {G : SimpleGraph V} {u v : V}
     · rfl
     · exact (ih (fun x z h => he x z (by simp [h])) y hy).trans (he a b (by simp)).symm
 
-/-- A walk without links stays in one copy. Projection from its subgraph
-to the gadget is therefore injective and preserves simple cycles. -/
+/-- A simple cycle in the repaired expansion that uses no links gives
+a simple cycle of the same length in the gadget. -/
 private theorem project_cycle {x : Fin 30 × Fin 15} (p : (expansion true).Walk x x)
     (hp : p.IsCycle) (hn : ∀ e ∈ links true, s(e.1,e.2) ∉ p.edges) :
     ∃ q : gadget.Walk x.2 x.2, q.IsCycle ∧ q.length = p.length := by

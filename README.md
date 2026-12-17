@@ -20,8 +20,8 @@ by exhibiting graphs. It does not define the minimum.
 
 ## Other results
 
-* Every nonempty simple graph of minimum degree at least three has a 4-cycle
-  on fewer than ten vertices and a 4- or 8-cycle on at most ten vertices.
+* For nonempty simple graphs of minimum degree at least three, we prove
+  that orders 1–9 force a 4-cycle and orders 1–10 force a 4- or 8-cycle.
   **Orders 11–23 remain open in this formalization.** The 24-vertex example
   establishes the existence half of the paper’s sharpness claim.
 * Cubic examples give *f*(3) ≤ 24, *f*(4) ≤ 78 and *f*(6) ≤ 30,720.
@@ -148,7 +148,7 @@ available, use `./scripts/run-comparator.sh --skip-cache` for sandboxed comparis
 | arXiv:2609.04686v1, Lemma 3.2, window lemma | `SmallGraphsPowerCycles.cycleWindow` | adapted | For a cubic base, arbitrary internal graphs on a common label type and any attachment map, the expansion has a cycle of length n exactly when one copy has such a cycle or a simple base cycle has length n after adding the lengths of chosen simple paths between the attachments facing the previous and next base vertices at each visit. The statement does not identify the projection of a particular cycle. |
 | arXiv:2609.04686v1, Section 3, H7 and H15 cycle spectra, avoidance of powers of two and terminal path lengths | `SmallGraphsPowerCycles.spectra` | proved | We determine all simple cycle lengths in H7 and H15 and all simple path lengths between each pair of terminals. Neither cycle spectrum contains a power of two. |
 | arXiv:2609.04686v1, Section 3, H15 interval formula | `SmallGraphsPowerCycles.interval` | proved | Replace each vertex of a cubic base by H15, assigning the three incident edges bijectively to u, v and w. For a fixed base cycle of length ℓ with a visits through u, counting one link per edge and one simple internal path per visit gives exactly the integers from 6ℓ − 2a through 15ℓ. |
-| arXiv:2609.04686v1, Proposition 4.1 (also abstract and introduction) | `SmallGraphsPowerCycles.original` | proved | In Exoo’s labelling as given by Garcia, the Tutte–Coxeter cycle 0–17–18–5–6–23–22–1–0 alternates chords and outer edges. Exoo’s expansion with u facing the chord, v the successor and w the predecessor contains a 32-cycle. |
+| arXiv:2609.04686v1, Proposition 4.1 (also abstract and introduction) | `SmallGraphsPowerCycles.original` | proved | In Exoo’s labelling as given by Garcia, the Tutte–Coxeter cycle 0–17–18–5–6–23–22–1–0 alternates chords and outer edges. Exoo’s expansion with u facing the chord, v the successor and w the predecessor contains a 32-cycle. We do not formalize the Appendix A isomorphism for other v and w choices. |
 | arXiv:2609.04686v1, Theorem 4.2 (also abstract, introduction and Appendix A construction) | `SmallGraphsPowerCycles.repaired` | proved | With u facing the Appendix A choice and v then w assigned to the remaining neighbours in successor, predecessor, chord order, the H15 expansion of the Tutte–Coxeter graph is cubic on 450 vertices without 4-, 8-, 16- or 32-cycles, witnessing f(5) ≤ 450. |
 | arXiv:2609.04686v1, Remark 4.3, G78 | `SmallGraphsPowerCycles.example78` | partial | There exists a cubic graph on 78 vertices with no cycle of length 4, 8 or 16. We do not prove its identification with Exoo’s drawing. |
 | arXiv:2609.04686v1, Remark 4.3, G420, literal orientation and count of valid orientations, and proof of Proposition 4.1, all 144 Hamiltonian cycles | none | not formalized | The 420-vertex example, orientation claims and the claim about all 144 Hamiltonian cycles in the proof of Proposition 4.1 are outside the formal proof. |
