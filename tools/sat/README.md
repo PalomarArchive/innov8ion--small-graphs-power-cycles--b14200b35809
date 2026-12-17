@@ -2,8 +2,9 @@
 
 For every nonempty simple graph of minimum degree at least three, Lean proves
 that orders 1–9 force a 4-cycle and orders 1–16 force a 4- or 8-cycle.
-The second result gives a lower bound of 17. Orders 17–23 of Theorem 2.1
-remain outside the proof.
+Consequently, a nonempty simple graph of minimum degree at least three
+with neither a 4-cycle nor an 8-cycle has at least 17 vertices. The proof
+does not cover orders 17–23 of Theorem 2.1.
 
 From the paper root run
 
